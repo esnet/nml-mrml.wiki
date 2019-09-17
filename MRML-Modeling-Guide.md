@@ -1,27 +1,27 @@
 ## Table of Contents
 * Semantic Model Schema
-    * [Network Markup Language (NML)] (#network-markup-language)
-    * [Multi-Resource Markup Language (MRML)] (#multi-resource-markup-language)
+    * [Network Markup Language (NML)](#network-markup-language)
+    * [Multi-Resource Markup Language (MRML)](#multi-resource-markup-language)
 * Modeling Requirements for Network Providers
-    * [Provider Network Topology] (#provider-network-topology)
-        * [Requirements] (#requirements)
-        * [Examples] (#examples)
-    * [Inter-Domain Connectivity] (#inter-domain-connectivity)
-        * [Requirements] (#requirements-1)
-        * [Examples] (#examples-1)
-    * [Network Virtual Functions] (#network-virtual-functions)
-        * [Requirements] (#requirements-2)
-        * [Examples] (#examples-2)
+    * [Provider Network Topology](#provider-network-topology)
+        * [Requirements](#requirements)
+        * [Examples](#examples)
+    * [Inter-Domain Connectivity](#inter-domain-connectivity)
+        * [Requirements](#requirements-1)
+        * [Examples](#examples-1)
+    * [Network Virtual Functions](#network-virtual-functions)
+        * [Requirements](#requirements-2)
+        * [Examples](#examples-2)
 * Modeling Requirements for End Sites
-    * [Site Network Topology] (#site-network-topology)
-        * [Requirements] (#requirements-3)
-        * [Examples] (#examples-3)
-    * [Compute and Storage Servers] (#compute-and-storage-servers)
-        * [Requirements] (#requirements-4)
-        * [Examples] (#examples-4)
-    * [Site Clouds] (#site-clouds)
-        * [Requirements] (#requirements-5)
-        * [Examples] (#examples-5)
+    * [Site Network Topology](#site-network-topology)
+        * [Requirements](#requirements-3)
+        * [Examples](#examples-3)
+    * [Compute and Storage Servers](#compute-and-storage-servers)
+        * [Requirements](#requirements-4)
+        * [Examples](#examples-4)
+    * [Site Clouds](#site-clouds)
+        * [Requirements](#requirements-5)
+        * [Examples](#examples-5)
 
 ***
 
@@ -31,9 +31,9 @@ Adopting the NML structure, we describe network topology by using three categori
 
 We extend the NML Base Schema by enhancing the BidirectionalPort with ubiquitous relationships from other NetworkObjects and hierarchical use. We recommend using BidirectionalPort and BidirectionalLink when possible to reduce the complexity of unidirectional Port and PortGroup.
 
-* [OGF NML Base Schema Document] (https://www.ogf.org/documents/GFD.206.pdf)
-* [NML Base Schema OWL] (https://github.com/MAX-UMD/NML-MRML/blob/master/schema/rdf-owl/nml-base.owl)
-* [NML Base Schema Extension OWL] (https://github.com/MAX-UMD/NML-MRML/blob/master/schema/rdf-owl/nml-base-ext.owl)
+* [OGF NML Base Schema Document](https://www.ogf.org/documents/GFD.206.pdf)
+* [NML Base Schema OWL](https://github.com/MAX-UMD/NML-MRML/blob/master/schema/rdf-owl/nml-base.owl)
+* [NML Base Schema Extension OWL](https://github.com/MAX-UMD/NML-MRML/blob/master/schema/rdf-owl/nml-base-ext.owl)
     * Adds **_nml:hasBidirectionalPort_** property from **_nml:NetworkObject_** and subclasses to **_nml:BidirectionalPort_**.
     * Adds **_nml:belongsTo_** property as inversion of **_nml:hasTopology_**, **_nml:hasNode_**, **_nml:hasDirectionalPort_** etc. properties.
     * Adds **_nml:serviceProvidedBy_** property as inversion of **_nml:hasService_** property.
@@ -44,7 +44,7 @@ MRML reuses NML Resources **_nml:Topology_**, **_nml:Node_**, **_nml:Port_** **_
 
 MRML absorbs a few NML Services such as **_nml:SwitchingService_** and **_nml:AdaptationService_** and defines much rich set of Services, including **_mrs:HypervisorService_**, **_mrs:StorageService_**, **_mrs:BlockStorageService_**, **_mrs:ObjectStorageService_**, **_mrs:RoutingService_**, **_mrs:OpenflowService_**, **_mrs:DataTransferService_** etc. These Services are associated with the Resources to carry dynamic states, characteristics and statistics. Operations are applied to the services including changing states, adding and removing virtual resources and overlay services. 
 
-* [MRML Schema OWL] (https://github.com/MAX-UMD/NML-MRML/blob/master/schema/rdf-owl/nml-mrs-ext-v2.owl) 
+* [MRML Schema OWL](https://github.com/MAX-UMD/NML-MRML/blob/master/schema/rdf-owl/nml-mrs-ext-v2.owl) 
 
 #### Provider Network Topology
 
@@ -121,13 +121,13 @@ MRML absorbs a few NML Services such as **_nml:SwitchingService_** and **_nml:Ad
 3. Layer-3 inter-domain peering will be based on  **_mrs:RoutingSerivce_** (with **_mrs:type_** property value = _ebgp_) that belongs to border **_nml:Node_** instances. Details of (**_mrs:RoutingService_** -> **_mrs:RoutingTable_** -> **_mrs:Route_**) hierarchy are TBD.
 
 ##### Examples
-* Refer to peering isAlias statements between the above [I2 AL2S](https://github.com/MAX-UMD/SENSE-Orchestrator/files/357883/esnet-i2-reduced.ttl.txt) (Provider Network Topology section) and the below [MAX DRAGON] (https://github.com/MAX-UMD/SENSE-Orchestrator/files/357854/max-dragon-model.ttl.txt) (Site Network Topology section).
+* Refer to peering isAlias statements between the above [I2 AL2S](https://github.com/MAX-UMD/SENSE-Orchestrator/files/357883/esnet-i2-reduced.ttl.txt) (Provider Network Topology section) and the below [MAX DRAGON](https://github.com/MAX-UMD/SENSE-Orchestrator/files/357854/max-dragon-model.ttl.txt) (Site Network Topology section).
 * There is also fake inter-domain connectivity between ESnet and I2 AL2S defined in the above [ESNet + I2 Reduced Topologies](https://github.com/MAX-UMD/SENSE-Orchestrator/files/357883/esnet-i2-reduced.ttl.txt).
 
 #### Network Virtual Functions
 
 ##### Requirements
-1. Some network providers may want to model the Network Virtual Functions (NVF). An NVF is provided through generic compute hardware and software, or through provider's cloud. Refer to Site [Compute and Storage Servers] (#compute-and-storage-servers) and [Site Clouds] (#site-clouds) if the provider wants to model the Compute and Storage resources that host the NVFs. 
+1. Some network providers may want to model the Network Virtual Functions (NVF). An NVF is provided through generic compute hardware and software, or through provider's cloud. Refer to Site [Compute and Storage Servers](#compute-and-storage-servers) and [Site Clouds](#site-clouds) if the provider wants to model the Compute and Storage resources that host the NVFs. 
 2. Alternatively, the provider may only model the Virtual Machines (VM) as **_nml:Node_** instances under **_nml:Topology_** and place the NVFs such as Open vSwitch (OVS) or Quagga BGP as specific Services associated with the VM nodes.
 3. Finally, the NVFs can be defined directly under **_nml:Topology_** or a network device **_nml:Node_** for ultimate simplicity. 
 
@@ -235,7 +235,7 @@ MRML absorbs a few NML Services such as **_nml:SwitchingService_** and **_nml:Ad
 
 ##### Requirements
 1. Each cloud system is modeled as a sub-level **_nml:Topology_** on its own.
-2. For a cloud, all its hosts should be modeled as **_nml:Node_** with **_mrs:HypervisorService_** as described in [Compute and Storage Servers] (#compute-and-storage-servers)->2.
+2. For a cloud, all its hosts should be modeled as **_nml:Node_** with **_mrs:HypervisorService_** as described in [Compute and Storage Servers](#compute-and-storage-servers)->2.
 3. Instantiation of per-project Virtual Tenant Network (VTN) are defined as **_nml:Topology_** instances under the cloud top **_nml:Topology_** instance. (**_nml:SwitchingService_** -> **_mrs:SwitchingSubnet_**) and (**_mrs:RoutingService_** -> **_mrs:RoutingTable_** -> **_mrs:Route_**) statements are associated with VTN to define layer-2 and layer-3 networking.  
 4. The management plane of cloud network is assumed to connect to the Internet with a pool of fixed/floating public IPs defined as **_mrs:NetworkAddress_** instances to assign to the VMs. Proper **_mrs:RoutingTable_** and **_mrs:Route_** instances should be used to route a VTN to external / public network when applicable.
 5. The data plane of cloud network will be modeled through one or cluster of switch **_nml:Node_** instances. Alternatively a single **_nml:SwitchingService_** instance under the cloud top **_nml:Topology_** instance can be used. Each data plane interface from the compute host (NIC) and from the VM (vNIC) should be included in the data plane **_nml:SwitchingService_** as **_nml:BidirectionalPort_**.
